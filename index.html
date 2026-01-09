@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Laboratório Gamificado – Termologia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,.6);
+    border-bottom:3px solid #ff9800;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:rgba(20,30,60,.95);
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+    border:1px solid rgba(255,152,0,.3);
+}
+
+h2{ color:#ffcc80; margin-top:0; }
+
+label{ display:block; margin-top:12px; color:#cfd8dc; }
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #455a64;
+    background:#263238;
+    color:#fff;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#ff9800;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{ background:#ffb74d; }
+
+.feedback{
+    display:none;
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+    background:rgba(0,0,0,.4);
+    border-left:4px solid #ff9800;
+}
+
+.progress{
+    height:16px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#ff9800;
+    transition:0.5s;
+}
+
+.xp{
+    text-align:center;
+    font-size:1.1rem;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🔥 Laboratório Virtual de Termologia</h1>
+<p>Missões de Calor e Dilatação – Resolva, calcule e conquiste XP</p>
+</header>
+
+<div class="container">
+
+<div class="xp">⭐ XP: <span id="xp">0</span></div>
+<div class="progress"><div id="barra" class="progress-bar"></div></div>
+
+<!-- MISSÃO 1 -->
+<div class="card">
+<h2>🧪 Missão 1 – Aquecendo a Água</h2>
+<p>
+Calcule o calor necessário para aquecer <b>500 g</b> de água  
+de <b>20°C</b> para <b>40°C</b>.  
+Considere <b>c = 1 cal/g°C</b>.
+</p>
+
+<label>Digite o valor de Q (em calorias)</label>
+<input id="r1" type="number">
+
+<button onclick="corrigir(1)">Verificar</button>
+<div id="f1" class="feedback"></div>
+</div>
+
+<!-- MISSÃO 2 -->
+<div class="card">
+<h2>🔥 Missão 2 – Bloco Metálico</h2>
+<p>
+Um bloco de <b>200 g</b> recebe <b>4000 cal</b>.  
+Seu calor específico é <b>0,2 cal/g°C</b>.  
+Qual é a variação de temperatura?
+</p>
+
+<label>Digite ΔT (em °C)</label>
+<input id="r2" type="number">
+
+<button onclick="corrigir(2)">Verificar</button>
+<div id="f2" class="feedback"></div>
+</div>
+
+<!-- MISSÃO 3 -->
+<div class="card">
+<h2>🛤️ Missão 3 – Dilatação Linear</h2>
+<p>
+Um trilho de <b>10 m</b> sofre variação de temperatura de <b>40°C</b>.  
+Coeficiente: <b>α = 1,2 × 10⁻⁵ °C⁻¹</b>.
+</p>
+
+<label>Digite ΔL (em metros)</label>
+<input id="r3" type="number" step="any">
+
+<button onclick="corrigir(3)">Verificar</button>
+<div id="f3" class="feedback"></div>
+</div>
+
+<!-- MISSÃO 4 -->
+<div class="card">
+<h2>🧊 Missão 4 – Dilatação Volumétrica</h2>
+<p>
+Um volume inicial de <b>2 m³</b> sofre aquecimento de <b>50°C</b>.  
+Coeficiente volumétrico: <b>β = 3,6 × 10⁻⁵ °C⁻¹</b>.
+</p>
+
+<label>Digite ΔV (em m³)</label>
+<input id="r4" type="number" step="any">
+
+<button onclick="corrigir(4)">Verificar</button>
+<div id="f4" class="feedback"></div>
+</div>
+
+<!-- MISSÃO 5 -->
+<div class="card">
+<h2>🏗️ Missão 5 – Engenharia Térmica</h2>
+<p>
+Uma barra de aço de <b>5 m</b> sofre aumento de <b>60°C</b>.  
+Coeficiente: <b>α = 1,1 × 10⁻⁵ °C⁻¹</b>.
+</p>
+
+<label>Digite o aumento de comprimento (em metros)</label>
+<input id="r5" type="number" step="any">
+
+<button onclick="corrigir(5)">Verificar</button>
+<div id="f5" class="feedback"></div>
+</div>
+
+<!-- FINAL -->
+<div class="card" style="text-align:center;border:2px solid #ff9800">
+<h2>🏆 Resultado Final</h2>
+<button onclick="final()">Ver Classificação</button>
+<div id="final" class="feedback"></div>
+</div>
+
+</div>
+
+<script>
+let xp = 0;
+let acertos = 0;
+
+const respostas = {
+  1: 10000,
+  2: 100,
+  3: 0.0048,
+  4: 0.0036,
+  5: 0.0033
+};
+
+function corrigir(n){
+  const resp = respostas[n];
+  const valor = parseFloat(document.getElementById("r"+n).value);
+  const f = document.getElementById("f"+n);
+
+  const tolerancia = resp * 0.05;
+
+  if(Math.abs(valor - resp) <= tolerancia){
+    xp += 100;
+    acertos++;
+    f.innerHTML = `✅ <b>Correto!</b><br>
+    Valor esperado: ${resp}`;
+  }else{
+    f.innerHTML = `❌ <b>Incorreto.</b><br>
+    Valor correto: ${resp}`;
+  }
+
+  f.style.display="block";
+  document.getElementById("xp").innerText = xp;
+  document.getElementById("barra").style.width = (acertos/5*100)+"%";
+}
+
+function final(){
+  let nivel =
+    xp === 500 ? "🔥 Mestre da Termologia" :
+    xp >= 300 ? "🌡️ Explorador Térmico" :
+    "🧪 Aprendiz Científico";
+
+  document.getElementById("final").innerHTML = `
+  <p><b>${nivel}</b></p>
+  <p>Acertos: ${acertos}/5</p>
+  <p>XP Total: ${xp}</p>`;
+  document.getElementById("final").style.display="block";
+}
+</script>
+
+</body>
+</html>
